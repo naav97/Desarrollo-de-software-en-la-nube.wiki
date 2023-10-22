@@ -37,7 +37,7 @@ Considerando el comportamiento esperado del usuario, esperamos poder definir una
 
 Podemos ver un ejemplo del flujo en el siguiente diagrama:
 
-![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/77295793-6bea-4838-b204-cb52b6d19f85)
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/5f94c538-ab71-4f3b-aff4-d69f7945ce28)
 
 De este flujo podemos definir entonces dos escenarios claros, uno más visible al usuario en la capa web y otro más visible a nivel de infraestructura que tiene que ver con la capa de procesamiento por lotes.
 
