@@ -50,3 +50,9 @@ De este flujo podemos definir entonces dos escenarios claros, uno más visible a
 Como se mencionó anteriormente, la herramienta que vamos a usar es Apache JMeter para poder hacer la simulación de un alto nivel de carga y usar su herramienta de listeners para ver la evolución del sistema bajo diferentes escenarios tanto esperados normalmente como aquellos de un nivel inusualmente alto de tráfico.
 
 Del mismo modo, para esta primera iteración vamos a usar un entorno local completamente montado en docker, lo cual nos puede permitir estandarizar las condiciones sin tener que preocuparnos por el sistema operativo o el rendimiento de cada uno de los computadores que usemos para las pruebas. Asimismo, se espera que próximamente puedan hacerse pruebas de estrés sobre una nube pública usando instancias de GCP para hacer el hosting del servicio y otra instancia de AWS para poder ejecutar el llamado y el tráfico.
+
+
+Si se desea puede encontrar el siguiente archivo con esta misma documentación en formato PDF:
+
+
+[Propuesta.pdf](https://github.com/naav97/Desarrollo-de-software-en-la-nube/files/13065903/Propuesta.pdf)
