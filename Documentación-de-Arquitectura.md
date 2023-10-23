@@ -1,0 +1,9 @@
+Diagrama de despliegue:
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/68a12613-1f48-48cf-a71d-fda93c75ddb4)
+
+
+Diagrama de entidad-relación:
+
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/1b1f2e2b-ab85-4bb4-bd6a-20a9d0283711)
