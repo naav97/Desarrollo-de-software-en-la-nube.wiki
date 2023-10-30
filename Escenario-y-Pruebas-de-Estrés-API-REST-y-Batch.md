@@ -16,7 +16,6 @@ Inicialmente, al ser una primera iteración del plan de pruebas, se esperan medi
 1. Tiempo de respuesta por solicitud
 2. Cantidad de transacciones concurrentes
 3. Tiempo de conversión de los archivos
-4. Tamaño de conversión de archivos
 
 Considerando nuestras configuraciones iniciales esperamos que el sistema sea capaz de tolerar una carga concurrente de al menos 10 archivos de 10MB cada uno. Respecto a la latencia consideramos que un tiempo de respuesta a cada solicitud inicial de un tiempo no mayor a 3 segundos por solicitud es un valor razonable. Adicionalmente, consideramos que un tiempo no mayor a 3 segundos por cada archivo convertido satisfactoriamente es completamente aceptable. Finalmente, al querer hacer pruebas de estrés relacionadas al tamaño considerando los valores iniciales, estresaremos el sistema con 4 archivos de un tamaño de 100MB concurrentemente, lo cual debería estresar el sistema sin hacerlo colapsar completamente.
 
@@ -77,12 +76,41 @@ Se están tomando para estas pruebas de estrés dos escenarios propuestos anteri
 
 ## Resultados
 
-TBD
+En cuanto a los resultados, medimos 3 dimensiones, el tamaño de los archivos a convertir, que para nuestro escenario fue constante, de 20MB cada uno, constatamos que la calidad de cada uno permanecía en el mismo ratio de calidad (720p). 
+
+En segundo lugar, consideramos la latencia, corrimos 10 requests, cada una con el mismo archivo de 20MB y obtuvimos los siguientes resultados:
+
+| Ejecucion | Tiempo de Respuesta |
+|-----------|---------------------|
+| 1         | 39384               |
+| 2         | 43620               |
+| 3         | 43247               |
+| 4         | 45346               |
+| 5         | 47479               |
+| 6         | 48132               |
+| 7         | 49890               |
+| 8         | 49330               |
+| 9         | 49815               |
+| 10        | 49697               |
+
+Con un tiempo de respuesta promedio de 46594ms y considerando una latencia inicial con el servidor de 79ms en promedio, podríamos decir 
+que tuvimos un tiempo de respuesta promedio de 46515, lo cual es ampliamente superior al tiempo de respuesta esperado inicialmente.
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/00fcfc0b-c376-4299-8dd6-4cc9e546f101)
+
+Es interesante observar en la tabla cómo el tiempo de respuesta va aumentando progresivamente con cada solicitud concurrente, esto debido a que cada vez se van consumiendo más los recursos del worker que hace el batch.
+
+Finalmente, una métrica que observamos y decidimos graficar para nuestro escenario fue el consumo de CPU:
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/7ebebbd8-b033-485a-89d7-c1bc202847d3)
+
+Es bastante curioso cómo el consumo de CPU aumenta vertiginosamente cuando se hacen las solicitudes concurrentes. No deja de ser notable el hecho de que el único componente que realmente ve afectado su rendimiento es el worker, como puede apreciarse en la gráfica, éste ve un aumento que raya con el 100% que, si bien no termina por ahogar la aplicación, sí ralentiza enormemente su rendimiento.
+
 
 ## Análisis de Resultados
 
-TBD
+Si bien los tiempos de respuesta fueron superados ampliamente, esto es más debido a un desconocimiento y al hecho de que esta fue una aproximación inicial. Teniendo esto en cuenta, los resultados de la prueba los consideramos satisfactorios ya que el sistema soportó de manera mejor a la esperada el proceso de conversión en cuanto a su administración de recursos. El pod no se muere al intentar convertir 10 archivos recurrentes de 10MB cada uno y, si bien toda la carga recae sobre el worker, que ve aumentados a sus límites la CPU y la memoria, realmente aumentan bastante los tiempos de conversión pero la instancia nunca deja realmente de funcionar.
 
 ## Conclusiones
 
-TBD
+La arquitectura propuesta actualmente es capaz de tolerar una concurrencia no tan alta de conversión de archivos ya que no está diseñada para escalar horizontalmente, vemos que el cuello de botella es claramente el worker, en especial en la memoria RAM ya que la conversión concurrente implica una cantidad de consumo de memoria que realmente no se está pudiendo escalar con el diseño actual.
