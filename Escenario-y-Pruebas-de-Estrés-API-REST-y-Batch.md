@@ -113,4 +113,4 @@ Si bien los tiempos de respuesta fueron superados ampliamente, esto es más debi
 
 ## Conclusiones
 
-La arquitectura propuesta actualmente es capaz de tolerar una concurrencia no tan alta de conversión de archivos ya que no está diseñada para escalar horizontalmente, vemos que el cuello de botella es claramente el worker, en especial en la memoria RAM ya que la conversión concurrente implica una cantidad de consumo de memoria que realmente no se está pudiendo escalar con el diseño actual.
+La arquitectura propuesta actualmente es capaz de tolerar una concurrencia no tan alta de conversión de archivos ya que no está diseñada para escalar horizontalmente, vemos que el cuello de botella es claramente el worker, en especial en la memoria RAM y CPU ya que la conversión concurrente implica una cantidad de consumo de memoria que realmente no se está pudiendo escalar con el diseño actual.
