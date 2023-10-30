@@ -66,6 +66,11 @@ Si se desea puede encontrar el siguiente archivo con esta misma documentación e
 
 En la presente entrega del documento se plantea hacer la documentación de las pruebas de estrés de la API REST y Batch que fueron planteados en la entrada anterior. Como se ha mencionado anteriormente, el propósito es hacer pruebas que lleven al límite a la aplicación que para efectos de estas pruebas está desplegada en una nube pública de GCP.
 
+Dado que las pruebas van a ejecutarse localmente, tenemos que tener en cuenta la latencia con el servidor, haciendo una prueba sencilla de ping antes de ejecutar nuestras pruebas encontramos una latencia promedio de 79ms con una desviación de 4.8ms que consideramos despreciable para nuestro análisis.
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/447bfef4-4416-46af-aa4f-a55402b72a3f)
+
+
 ## Escenarios Propuestos
 
 Se están tomando para estas pruebas de estrés dos escenarios propuestos anteriormente, uno que evalúa más la API de cara al usuario (para nuestro caso y por sugerencia del tutor escogimos la consulta del GET de una sola tarea para obtener el enlace de descarga de un archivo compartido) y otro que evalúa más la carga por batch mediante la ejecución concurrente de varios archivos de 20MB cada uno con intervalos de 1 segundo entre cada solicitud.
