@@ -1,3 +1,5 @@
+# Primera Entrega
+
 ## Documento de Plan de Pruebas
 
 El propósito del presente documento es definir un plan inicial de pruebas que se van a ejecutar sobre nuestra aplicación de conversión de archivos. Para esta iteración vamos a hacer pruebas de estrés basados en una configuración inicial de un núcleo de CPU y 512MB de memoria RAM definidos dentro del docker-compose al momento de generar los contenedores, esto nos va a permitir tener un entorno controlado para poder saber cómo se comporta la aplicación con esa configuración bajo un alto nivel de estrés.
@@ -41,9 +43,9 @@ Podemos ver un ejemplo del flujo en el siguiente diagrama:
 
 De este flujo podemos definir entonces dos escenarios claros, uno más visible al usuario en la capa web y otro más visible a nivel de infraestructura que tiene que ver con la capa de procesamiento por lotes.
 
-1. Dado un usuario registrado en la plataforma, bajo condiciones normales en las cuales la aplicación no está estresada, al iniciar sesión y subir un archivo para su conversión, no debería tardar más de 10 segundos el proceso completo hasta obtener el archivo.
+1. Dado un usuario registrado en la plataforma, bajo condiciones normales en las cuales la aplicación no está estresada, al querer consultar un archivo que ya ha sido subido, se desea obtener la URL de descarga del nuevo archivo.
 
-2. Dado un usuario registrado en la plataforma, bajo condiciones de alto estrés en la que una cantidad de 10 usuarios tratan de interactuar concurrentemente con la plataforma, al iniciar sesión y subir un archivo para su conversión, la operación debe ser exitosa pero puede tardar más, esta demora no debe ser mayor a 30 segundos.
+2. Dado un usuario registrado en la plataforma, bajo condiciones de alto estrés en la que una cantidad de 10 usuarios tratan de interactuar concurrentemente con la plataforma, al iniciar sesión y subir un archivo para su conversión, la operación debe ser exitosa pero puede tardar más, esta demora no debe ser mayor a 30 segundos hasta obtener los enlaces de descarga.
 
 ## Herramienta para análisis de capacidad
 
@@ -56,3 +58,26 @@ Si se desea puede encontrar el siguiente archivo con esta misma documentación e
 
 
 [Propuesta.pdf](https://github.com/naav97/Desarrollo-de-software-en-la-nube/files/13065903/Propuesta.pdf)
+
+
+# Segunda Entrega
+
+## Introducción
+
+En la presente entrega del documento se plantea hacer la documentación de las pruebas de estrés de la API REST y Batch que fueron planteados en la entrada anterior. Como se ha mencionado anteriormente, el propósito es hacer pruebas que lleven al límite a la aplicación que para efectos de estas pruebas está desplegada en una nube pública de GCP.
+
+## Escenarios Propuestos
+
+Se están tomando para estas pruebas de estrés dos escenarios propuestos anteriormente, uno que evalúa más la API de cara al usuario (para nuestro caso y por sugerencia del tutor escogimos la consulta del GET de una sola tarea para obtener el enlace de descarga de un archivo compartido) y otro que evalúa más la carga por batch mediante la ejecución concurrente de varios archivos de 20MB cada uno con intervalos de 1 segundo entre cada solicitud.
+
+## Resultados
+
+TBD
+
+## Análisis de Resultados
+
+TBD
+
+## Conclusiones
+
+TBD
