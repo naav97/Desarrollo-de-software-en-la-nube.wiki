@@ -4,7 +4,7 @@
 
 Para la presente iteración se hicieron pruebas de estrés que ya fueron detalladas con sus resultados en el documento de [Escenario y Pruebas de Estrés API REST y Batch](https://github.com/naav97/Desarrollo-de-software-en-la-nube/wiki/Escenario-y-Pruebas-de-Estrés-API-REST-y-Batch#segunda-entrega) de esta misma wiki, puede referirse a este documento para más detalles.
 
-Las pruebas que se ejecutaron fueron dos: una orientada a la capa del cliente y otra orientada a la capa del batch. En la primera prueba, se buscaba que un usuario fuera capaz de obtener el enlace de descarga de su archivo previamente cargado. En el segundo caso, se buscaba que, bajo condiciones d estrés, el archivo cargado (de 20MB en nuestro caso) pudiera ser procesado con una mayor dificultad pero aún así dentro de un plazo de tiempo razonable, esto mientras corrían concurrentemente 10 veces la misma tarea con el mismo archivo.
+Las pruebas que se ejecutaron fueron dos: una orientada a la capa del cliente y otra orientada a la capa del batch. En la primera prueba, se buscaba que un usuario fuera capaz de obtener el enlace de descarga de su archivo previamente cargado. En el segundo caso, se buscaba que, bajo condiciones de estrés, el archivo cargado (de 20MB en nuestro caso) pudiera ser procesado con una mayor dificultad pero aún así dentro de un plazo de tiempo razonable, esto mientras corrían concurrentemente 10 veces la misma tarea con el mismo archivo.
 
 ## Consideraciones
 
