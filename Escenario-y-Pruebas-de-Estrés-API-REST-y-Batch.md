@@ -114,3 +114,56 @@ Si bien los tiempos de respuesta fueron superados ampliamente, esto es más debi
 ## Conclusiones
 
 La arquitectura propuesta actualmente es capaz de tolerar una concurrencia no tan alta de conversión de archivos ya que no está diseñada para escalar horizontalmente, vemos que el cuello de botella es claramente el worker, en especial en la memoria RAM y CPU ya que la conversión concurrente implica una cantidad de consumo de memoria que realmente no se está pudiendo escalar con el diseño actual.
+
+# Tercera Entrega
+
+## Introducción
+
+En la presente entrega del documento se plantea hacer la documentación de las pruebas de estrés de la API REST que fueron planteados en la entrada anterior. Como se ha mencionado anteriormente, el propósito es hacer pruebas que lleven al límite a la aplicación que para efectos de estas pruebas está desplegada en una nube pública de GCP.
+
+Dado que las pruebas van a ejecutarse localmente, tenemos que tener en cuenta la latencia con el servidor, haciendo una prueba sencilla de ping antes de ejecutar nuestras pruebas encontramos una latencia promedio de 705ms con una desviación de 28ms que consideramos considerable en términos absolutos pero como observaremos a continuación, acaban siendo despreciables en términos porcentuales.
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/19077359-c966-467b-94e7-8b810e836062)
+
+
+## Escenarios Propuestos
+
+Se están tomando para estas pruebas de estrés un escenario propuesto anteriormente pero ligeramente modificado, dado que esta entrega está más enfocada en la capa de API que en la de batch, proponemos desconectar el worker o componente de batch para poder favorecer una prueba más transparente en la capa de API. En vista de esto, también modificamos el archivo usado para las pruebas anteriores, en este caso decidimos usar un solo archivo de 9.8 MB corriendo de manera indefinida durante 10 minutos esperando para medir tiempos de respuesta y validando el escalamiento horizontal de la aplicación que ya se verá demostrado en el video de sustentación.
+
+## Resultados
+
+En cuanto a los resultados, medimos 3 dimensiones, el tamaño de los archivos a convertir, que para nuestro escenario fue constante, de 9.8MB cada uno, constatamos que la calidad de cada uno permanecía en el mismo ratio de calidad (240p). 
+
+En segundo lugar, consideramos la latencia, corrimos requests durante 10 minutos usando el loop infinito de JMeter, cada una con el mismo archivo de 9.8MB y obtuvimos los siguientes resultados:
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/abe2af03-a06d-4df0-82dc-eb69e7cdb8f7)
+
+Como podemos observar, si bien todas las solicitudes eran exitosas y pudimos comprobar la calidad de los archivos, los tiempos de respuesta escalaron enormemente, acá están tabulados los resultados comparados con los resultados de la entrega anterior (para los primeros 10 llamados en nuestro caso):
+
+| Ejecucion | Tiempo de Respuesta #1 | Tiempo de Respuesta #2 |
+|-----------|------------------------|------------------------|
+| 1         | 39384                  | 170947                 |
+| 2         | 43620                  | 178190                 |
+| 3         | 43247                  | 180648                 |
+| 4         | 45346                  | 184012                 |
+| 5         | 47479                  | 188145                 |
+| 6         | 48132                  | 190047                 |
+| 7         | 49890                  | 198876                 |
+| 8         | 49330                  | 200418                 |
+| 9         | 49815                  | 204257                 |
+| 10        | 49697                  | 205744                 |
+| Promedio  | 46594                  | 190128                 |
+
+## Análisis de Resultados
+
+En este caso de estudio que probamos, en los que en verdad teníamos un objetivo claro y ya estábamos más familiarizados con la arquitectura, obtuvimos unos resultados bastante diferentes a los propuestos inicialmente, adicionalmente encontramos que los recursos se comportaron mucho mejor que en el caso anterior, acá, por el contrario tuvimos problemas para hacer que el componente escalara porque el consumo de CPU nunca subía por encima del 30%.
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/0991623b-b396-438e-9d6f-789086320198)
+
+Sin embargo, los tiempos de respuesta se vieron afectados, quizás por el nuevo diseño de la arquitectura en la que teníamos un bucket de Cloud Storage en lugar de almacenar todo en el mismo servidor, lo cual pudo haber afectado los resultados.
+
+## Conclusiones
+
+Dado que actualmente hacemos uso de la nube de GCP un cuello de botella que encontramos fue relacionado al enrutamiento de las solicitudes. Al hacer las pruebas de estrés, el tiempo de respuesta se fue por los cielos para archivos que normalmente no tardaban un tiempo tan exagerado, al notar que la capa web no presentaba niveles anormalmente altos e incluso nos costó relativamente hacer que escalara horizontalmente, achacamos esta responsabilidad al enrutamiento y a la capa del load balancer, se propone investigar la ejecución de este load balancer para validar si es posible que sea este el cuello de botella.
+
+
