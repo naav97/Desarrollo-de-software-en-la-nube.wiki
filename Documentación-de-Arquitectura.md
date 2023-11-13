@@ -7,3 +7,7 @@ Diagrama de entidad-relación:
 
 
 ![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/1b1f2e2b-ab85-4bb4-bd6a-20a9d0283711)
+
+Diagrama de despliegue
+
+![Despliegue drawio](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/20345307/f400740b-09f1-44ec-9785-4218782ca84b)
