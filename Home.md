@@ -5,3 +5,5 @@
 [Video entrega 1](https://uniandes-my.sharepoint.com/:v:/g/personal/df_cruza_uniandes_edu_co/EV4dK-jWT4RMv0a5fhL2aXgBB3nVXvFi9M5R86xCZrju7A?e=jVlhar)
 
 [Video entrega 2](https://uniandes-my.sharepoint.com/:v:/g/personal/df_cruza_uniandes_edu_co/Eee80l_WwOlOhB2CnchS6wMBmY7cZqOATXZq7iTfMKg4CA?e=XNExX4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZyIsInJlZmVycmFsQXBwUGxhdGZvcm0iOiJXZWIiLCJyZWZlcnJhbE1vZGUiOiJ2aWV3In19)
+
+[Video entrega 3](https://uniandes-my.sharepoint.com/:v:/g/personal/g_corredor2_uniandes_edu_co/EfY7nitk7WhKrP4RSpItZ7MBvGTK909D6rGAfxVe8XAONw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=0TeTuI)
