@@ -14,4 +14,4 @@
 
 # Diagrama despligue con cola de mensajería
 
-![arquitectura entrega 4](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/60239198/99727cc9-eee7-4fbe-9d8b-f13d7daff20f)
+![arquitectura entrega 4](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/60239198/0e3eda72-34ed-489e-ae29-2eeb4121987a)
