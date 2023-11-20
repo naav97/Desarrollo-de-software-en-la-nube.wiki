@@ -166,4 +166,56 @@ Sin embargo, los tiempos de respuesta se vieron afectados, quizás por el nuevo 
 
 Dado que actualmente hacemos uso de la nube de GCP un cuello de botella que encontramos fue relacionado al enrutamiento de las solicitudes. Al hacer las pruebas de estrés, el tiempo de respuesta se fue por los cielos para archivos que normalmente no tardaban un tiempo tan exagerado, al notar que la capa web no presentaba niveles anormalmente altos e incluso nos costó relativamente hacer que escalara horizontalmente, achacamos esta responsabilidad al enrutamiento y a la capa del load balancer, se propone investigar la ejecución de este load balancer para validar si es posible que sea este el cuello de botella.
 
+# Cuarta Entrega
+
+## Introducción
+
+En la presente entrega del documento se plantea hacer la documentación de las pruebas de estrés del worker que fueron planteados en la entrada anterior. Como se ha mencionado anteriormente, el propósito es hacer pruebas que lleven al límite a la aplicación que para efectos de estas pruebas está desplegada en una nube pública de GCP. Esta entrega corresponde a la contraparte de la entrega anterior que solo evaluó la API Rest.
+
+Dado que las pruebas van a ejecutarse localmente, tenemos que tener en cuenta la latencia con el servidor, haciendo una prueba sencilla de ping antes de ejecutar nuestras pruebas encontramos una latencia promedio de 13ms con una desviación de 3ms que consideramos despreciable en términos absolutos y porcentuales.
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/e6224299-e4e1-42db-8294-8356d86b52bd)
+
+
+## Escenarios Propuestos
+
+Se están tomando para estas pruebas de estrés un escenario propuesto anteriormente pero completando el flujo con todos los servicios conectados, dado que esta entrega está más enfocada en la capa de batch. En vista de esto, reutilizamos el archivo usado para las pruebas anteriores, en este caso decidimos usar un solo archivo de 9.8 MB corriendo de manera indefinida durante 10 minutos esperando para medir tiempos de respuesta y validando el escalamiento horizontal de la aplicación que ya se verá demostrado en el video de sustentación.
+
+Asimismo, una anotación relevante es que ejecutamos la cambiando también el formato de conversión, de .avi en la entrega anterior a .webm en la presente entrega, esto porque en nuestra primera entrega encontramos que este formato carga sustancialmente más a la capa de batch.
+
+## Resultados
+
+En cuanto a los resultados, medimos 3 dimensiones, el tamaño de los archivos a convertir, que para nuestro escenario fue constante, de 9.8MB cada uno, constatamos que la calidad de cada uno permanecía en el mismo ratio de calidad (240p). 
+
+En segundo lugar, consideramos la latencia, corrimos requests durante 10 minutos usando el loop infinito de JMeter, cada una con el mismo archivo de 9.8MB y obtuvimos los siguientes resultados:
+
+![Screenshot 2023-11-19 at 11 14 33 PM](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/b994ecdd-08be-4bb0-b80f-8116102db316)
+
+Como podemos observar, si bien todas las solicitudes eran exitosas y pudimos comprobar la calidad de los archivos, los tiempos de respuesta escalaron ligeramente respecto a la entrega anterior, por lo cual deducimos que es la capa del API Rest la que introduce la mayor parte de esta latencia, pero también que el cambio de una cola por memoria por una de PubSub puede introducir también un incremento ligero en latencia, acá están tabulados los resultados comparados con los resultados de las entregas anteriores (para los primeros 10 llamados en nuestro caso):
+
+| Ejecución | Tiempo de Respuesta #1 | Tiempo de Respuesta #2 | Tiempo de Respuesta #3 |
+|-----------|------------------------|------------------------|------------------------|
+| 1         | 39384                  | 170947                 | 206921                 |
+| 2         | 43620                  | 178190                 | 241229                 |
+| 3         | 43247                  | 180648                 | 198372                 |
+| 4         | 45346                  | 184012                 | 209965                 |
+| 5         | 47479                  | 188145                 | 292295                 |
+| 6         | 48132                  | 190047                 | 209440                 |
+| 7         | 49890                  | 198876                 | 205838                 |
+| 8         | 49330                  | 200418                 | 267852                 |
+| 9         | 49815                  | 204257                 | 213970                 |
+| 10        | 49697                  | 205744                 | 259250                 |
+| Promedio  | 46594                  | 190128                 | 207180.7               |
+
+## Análisis de Resultados
+
+En este caso de estudio que probamos, comprobamos un par de cosas. La primera, como ya mencionamos anteriormente, es que la latencia introducida es principalmente por cómo la API Rest maneja las solicitudes, ya que la diferencia entre la segunda y la tercera entrega fue mucho más sustancial que entre la tercera y esta entrega actual. Asimismo, comprobamos que el cambio de una cola manejada por memoria por una cola manejando el servicio nativo de GCP (Pub/Sub) introduce una latencia que puede ser atribuida a que la cola por memoria tiene una velocidad mayor pero también a que el sistema de Pub/Sub necesita hacer un ack antes de poder dar una respuesta. Finalmente, para este caso fue mucho más fácil hacer que la aplicación escalara, ya que con una configuración del 60%, el sistema empezó a escalar horizontalmente con nuevas instancias, contrario a la entrega anterior en que tuvimos que bajar mucho el threshold de escalamiento para poder comprobar la hipótesis.
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/420398ae-0942-4623-bc2a-6494333dee59)
+
+
+## Conclusiones
+
+Dado que en esta entrega evaluamos el comportamiento completo de la aplicación, podemos afirmar que el cuello de botella efectivamente está en la capa del API Rest como teorizamos en la entrega anterior, ya que al introducir el batching los tiempos de respuesta se elevaron pero no significativamente. Adicionalmente, comprobamos que el manejo de Pub/Sub introduce una latencia que creemos está relacionada al ack que se hace desde el consumidor de la cola para poder dar una respuesta. Finalmente, pudimos comprobar que el formato multimedia al cual se desea hacer la conversión es bastante relevante ya que, al comparar los formato .avi y .webm, el segundo arrojaba un consumo de CPU significativamente mayor.
+
 
