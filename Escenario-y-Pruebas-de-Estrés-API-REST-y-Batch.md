@@ -218,4 +218,69 @@ En este caso de estudio que probamos, comprobamos un par de cosas. La primera, c
 
 Dado que en esta entrega evaluamos el comportamiento completo de la aplicación, podemos afirmar que el cuello de botella efectivamente está en la capa del API Rest como teorizamos en la entrega anterior, ya que al introducir el batching los tiempos de respuesta se elevaron pero no significativamente. Adicionalmente, comprobamos que el manejo de Pub/Sub introduce una latencia que creemos está relacionada al ack que se hace desde el consumidor de la cola para poder dar una respuesta. Finalmente, pudimos comprobar que el formato multimedia al cual se desea hacer la conversión es bastante relevante ya que, al comparar los formato .avi y .webm, el segundo arrojaba un consumo de CPU significativamente mayor.
 
+# Quinta Entrega
+
+## Introducción
+
+En la presente entrega del documento se plantea hacer la documentación de las pruebas de estrés que fueron planteados en la entrada inicial. Como se ha mencionado anteriormente, el propósito es hacer pruebas que lleven al límite a la aplicación que para efectos de estas pruebas está desplegada en una nube pública de GCP. En esta entrega queremos estudiar cómo se comporta la máquina virtual que esta vez corre sobre Google Cloud Run.
+
+Dado que las pruebas van a ejecutarse localmente, tenemos que tener en cuenta la latencia con el servidor, haciendo una prueba sencilla de ping antes de ejecutar nuestras pruebas encontramos una latencia promedio de 22ms con una desviación de 6ms que consideramos despreciable en términos absolutos y porcentuales.
+
+<img width="549" alt="image" src="https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/2ccd3053-3cd9-4c97-a042-1380da7ec8ea">
+
+
+## Escenarios Propuestos
+
+Para este caso estamos ejecutando varios llamados concurrentes sobre el servidor usando Apache JMeter usando el endpoint de conversión para poder convertir un archivo en formato .mp4 de 9.8MB de tamaño a formato .avi que encontramos es más fácil y ligero de convertir.
+
+## Resultados
+
+En cuanto a los resultados, medimos 3 dimensiones, el tamaño de los archivos a convertir, que para nuestro escenario fue constante, de 9.8MB cada uno, constatamos que la calidad de cada uno permanecía en el mismo ratio de calidad (240p). 
+
+En segundo lugar, consideramos la latencia, corrimos requests durante 10 minutos usando el loop infinito de JMeter, cada una con el mismo archivo de 9.8MB y obtuvimos los siguientes resultados:
+
+<img width="652" alt="image" src="https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/7797675d-daab-453c-a941-d47c09d30158">
+
+Como podemos observar, si bien todas las solicitudes eran exitosas y pudimos comprobar la calidad de los archivos, los tiempos de respuesta escalaron ligeramente respecto a la entrega anterior, deducimos que en este caso, adicional a usar la arquitectura anterior, que ya tenía una complejidad relacionada al Pub/Sub y la segregación de los servicios, el uso de Google Cloud Run, que es un servicio on-demand, puede añadir un grado de latencia también:
+
+| Ejecución | Tiempo de Respuesta #1 | Tiempo de Respuesta #2 | Tiempo de Respuesta #3 | Tiempo de Respuesta #4 |
+|-----------|------------------------|------------------------|------------------------|------------------------|
+| 1         | 39384                  | 170947                 | 206921                 | 218605
+| 2         | 43620                  | 178190                 | 241229                 | 214218
+| 3         | 43247                  | 180648                 | 198372                 | 268256
+| 4         | 45346                  | 184012                 | 209965                 | 220521
+| 5         | 47479                  | 188145                 | 292295                 | 230623
+| 6         | 48132                  | 190047                 | 209440                 | 256543
+| 7         | 49890                  | 198876                 | 205838                 | 265458
+| 8         | 49330                  | 200418                 | 267852                 | 218064
+| 9         | 49815                  | 204257                 | 213970                 | 218331
+| 10        | 49697                  | 205744                 | 259250                 | 227301
+| Promedio  | 46594                  | 190128                 | 207180.7               | 233791
+
+## Análisis de Resultados
+
+En este caso de estudio que probamos, comprobamos un par de cosas. La primera, como ya mencionamos anteriormente, es que la latencia introducida es principalmente por cómo la API Rest maneja las solicitudes, ya que la diferencia entre la segunda y la tercera entrega fue mucho más sustancial que entre la tercera y esta entrega actual. Asimismo, tras un tiempo de investigación, encontramos que el uso de Google Cloud Run tiene un grado adicional de complejidad y el mismo google tiene [sugerencias](https://cloud.google.com/run/docs/tips/general?hl=es-419#writing_effective_services) para el manejo de éstas, dado que nuestra aplicación no estaba completamente optimizada para este tipo de servicios, puede ser que el rendimiento se viera afectado por ello.
+
+A continuación podemos ver el consumo, latencia y cantidad de solicitudes recibidas por la capa API:
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/486f8db8-37fd-47ab-b44b-0caab06b64f5)
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/f7b0ac92-f107-4081-9117-fa9d45f403a3)
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/b6c95e1e-fd90-4a40-9bbb-d06f06a157bc)
+
+Y a continuación podemos ver el consumo, latencia y cantidad de solicitudes recibidas por la capa de Batch:
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/7a353335-6f8e-41bc-b573-6f7fa2b62602)
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/e713d8d8-d99f-4191-b1d9-5ee2278f7673)
+
+![image](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/98429879/fbfe6f3f-1838-4514-9074-6098c0df20ac)
+
+
+
+## Conclusiones
+
+Dado que en esta entrega evaluamos el comportamiento completo de la aplicación, podemos afirmar que el cuello de botella efectivamente está en la capa del API Rest como teorizamos en la entrega anterior, ya que al introducir el batching los tiempos de respuesta se elevaron pero no significativamente. Adicionalmente, comprobamos que el uso de Google Cloud Run puede requerir que las aplicaciones sean optimizadas de cierta manera ya que no van a ejecutar de la misma manera que puede hacerlo una aplicación corriendo sobre una máquina virtual tradicional.
+
 
