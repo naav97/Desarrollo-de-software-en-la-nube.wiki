@@ -15,3 +15,9 @@
 # Diagrama despligue con cola de mensajería
 
 ![arquitectura entrega 4](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/60239198/0e3eda72-34ed-489e-ae29-2eeb4121987a)
+
+# Diagrama despliege con Cloud Run
+
+![arquitectura entrega 5](https://github.com/naav97/Desarrollo-de-software-en-la-nube/assets/16826533/33c946b3-f85c-4a67-b93c-560cda30e377)
+
+
